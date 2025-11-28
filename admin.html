@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - NOVARICE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    <h1>NOVARICE Admin</h1>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Categories -->
+        <section class="main-categories">
+            <h2 class="section-title">Dashboard</h2>
+            <div class="category-grid">
+                <button class="category-card active" onclick="selectCategory('all-users')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>All Users</h3>
+                        <p class="card-count" id="allUsersCount">1</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('active-users')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <polyline points="17 11 19 13 23 9"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Active Users</h3>
+                        <p class="card-count" id="activeUsersCount">1</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('top-balance')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Current Balance</h3>
+                        <p class="card-count" id="topBalanceAmount">৳0</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('deposits')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <polyline points="19 12 12 19 5 12"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Total Deposits</h3>
+                        <p class="card-count" id="totalDepositsAmount">৳0</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('withdrawals')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="19" x2="12" y2="5"/>
+                            <polyline points="5 12 12 5 19 12"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Withdrawals</h3>
+                        <p class="card-count" id="totalWithdrawalsAmount">৳0</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('blocked')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Blocked</h3>
+                        <p class="card-count" id="blockedUsersCount">0</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('deleted')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Deleted</h3>
+                        <p class="card-count" id="deletedUsersCount">0</p>
+                    </div>
+                </button>
+
+                <button class="category-card" onclick="selectCategory('messages')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <div class="card-info">
+                        <h3>Messages</h3>
+                        <p class="card-count" id="messagesCount">0</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Management Section -->
+        <section class="management-section">
+            <h2 class="section-title">Management</h2>
+            <div class="management-grid">
+                <button class="management-btn" onclick="window.location.href='admin-payment.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    <span>Payment Options</span>
+                </button>
+                <button class="management-btn" onclick="window.location.href='admin-packages.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                    <span>Manage Packages</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sub Categories -->
+        <section class="sub-categories">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="sub-category-tabs">
+                <button class="tab-btn active" onclick="selectTab('pending-deposit')">Pending Deposits</button>
+                <button class="tab-btn" onclick="selectTab('pending-withdraw')">Pending Withdrawals</button>
+                <button class="tab-btn" onclick="selectTab('verified')">Verified Accounts</button>
+                <button class="tab-btn" onclick="selectTab('history')">History</button>
+            </div>
+        </section>
+
+        <!-- Content Area -->
+        <section class="content-area" id="contentArea">
+            <!-- Dynamic content will be loaded here -->
+        </section>
+
+        <!-- Reports Section -->
+        <section class="reports-section">
+            <h2 class="section-title">Reports & Summary</h2>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>Total Deposits</h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <polyline points="19 12 12 19 5 12"/>
+                        </svg>
+                    </div>
+                    <p class="report-amount" id="reportTotalDeposits">৳0</p>
+                    <p class="report-change" id="reportDepositsCount">0 transactions</p>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>Total Withdrawals</h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="19" x2="12" y2="5"/>
+                            <polyline points="5 12 12 5 19 12"/>
+                        </svg>
+                    </div>
+                    <p class="report-amount" id="reportTotalWithdrawals">৳0</p>
+                    <p class="report-change" id="reportWithdrawalsCount">0 transactions</p>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>Current Balance</h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <p class="report-amount" id="reportCurrentBalance">৳0</p>
+                    <p class="report-change" id="reportPendingCount">0 pending requests</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="settings-section">
+            <h2 class="section-title">System Settings</h2>
+            <div class="settings-grid">
+                <button class="settings-card" onclick="openSettings('packages')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M3 9h18"/>
+                        <path d="M9 21V9"/>
+                    </svg>
+                    <span>Package Settings</span>
+                </button>
+
+                <button class="settings-card" onclick="openSettings('deposit')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    <span>Deposit Settings</span>
+                </button>
+
+                <button class="settings-card" onclick="openSettings('users')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>User Management</span>
+                </button>
+
+                <button class="settings-card" onclick="openSettings('transactions')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <span>Transaction History</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="depositSystem.js"></script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

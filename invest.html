@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Packages - NOVARICE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="invest.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="authSystem.js"></script>
+    <script src="authCheck.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="app-title">NOVARICE</h1>
+        </header>
+
+        <!-- Page Title -->
+        <div class="invest-header">
+            <h2 class="page-title">Ad Purchase Packages</h2>
+        </div>
+
+        <!-- Ad Purchase Packages -->
+        <div class="packages-container" id="packagesContainer">
+            <!-- Packages will be loaded dynamically -->
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="window.location.href='index.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='buy.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span>Buy</span>
+            </button>
+            <button class="nav-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>Invest</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='referral.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Referral</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='profile.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="depositSystem.js"></script>
+    <script type="module">
+        // Import Firebase functions
+        import { savePurchasedPackage, getCurrentFirebaseUser } from './firebase-helpers.js';
+        
+        // Override buyPackage to include Firebase
+        window.buyPackageWithFirebase = async function(ads, price, dailyIncome, duration) {
+            // Call original buyPackage
+            buyPackage(ads, price, dailyIncome, duration);
+            
+            // Also save to Firebase
+            const firebaseUser = getCurrentFirebaseUser();
+            if (firebaseUser) {
+                try {
+                    const packageData = {
+                        ads: ads,
+                        price: price,
+                        duration: duration,
+                        dailyIncome: dailyIncome,
+                        id: Date.now()
+                    };
+                    
+                    await savePurchasedPackage(firebaseUser.uid, packageData);
+                    console.log('Package saved to Firebase');
+                } catch (error) {
+                    console.log('Firebase save skipped:', error);
+                }
+            }
+        };
+    </script>
+    <script src="invest.js"></script>
+</body>
+</html>

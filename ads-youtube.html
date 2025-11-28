@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Ads & Earn - NOVARICE</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 18px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .stat-title {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* Info Card */
+        .info-card {
+            margin: 0 20px 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .info-title {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .info-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Ads Container */
+        .ads-container {
+            padding: 0 20px 20px;
+        }
+
+        .ad-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-title {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .ad-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .watch-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .watch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .watch-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Reward Info */
+        .reward-info {
+            margin: 0 20px 20px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(56, 142, 60, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .reward-text {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .reward-amount {
+            color: #4CAF50;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+        }
+
+        .nav-item:hover {
+            color: white;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 22px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+                padding: 0 15px;
+            }
+
+            .info-card,
+            .ads-container,
+            .reward-info {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .ad-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>💎 NOVARICE</h1>
+        </header>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2 class="page-title">📺 Watch Ads & Earn</h2>
+            <p class="page-subtitle">Watch videos and earn rewards</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <!-- Ads Watched Today -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h4 class="stat-title">Watched Today</h4>
+                <p class="stat-value" id="adsWatched">0</p>
+            </div>
+
+            <!-- Remaining Ads -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                </div>
+                <h4 class="stat-title">Remaining</h4>
+                <p class="stat-value" id="remainingAds">10</p>
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card">
+            <div class="info-icon">▶️</div>
+            <h3 class="info-title">How It Works</h3>
+            <p class="info-text">
+                Videos will play automatically. Watch the full video to earn rewards. 
+                Click "Mark as Watched" after viewing each ad.
+            </p>
+        </div>
+
+        <!-- Reward Info -->
+        <div class="reward-info">
+            <p class="reward-text">Earn per ad watched</p>
+            <p class="reward-amount">৳5</p>
+        </div>
+
+        <!-- Ads Container -->
+        <div class="ads-container" id="adsContainer">
+            <!-- Ad 1 -->
+            <div class="ad-card">
+                <h3 class="ad-title">Advertisement 1</h3>
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1" 
+                        title="Ad Video 1" 
+                        allow="autoplay; encrypted-media" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="ad-description">Watch this video to earn rewards</p>
+                <button class="watch-btn" onclick="markAsWatched(1)">✓ Mark as Watched</button>
+            </div>
+
+            <!-- Ad 2 -->
+            <div class="ad-card">
+                <h3 class="ad-title">Advertisement 2</h3>
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=0&mute=1" 
+                        title="Ad Video 2" 
+                        allow="autoplay; encrypted-media" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="ad-description">Watch this video to earn rewards</p>
+                <button class="watch-btn" onclick="markAsWatched(2)">✓ Mark as Watched</button>
+            </div>
+
+            <!-- Ad 3 -->
+            <div class="ad-card">
+                <h3 class="ad-title">Advertisement 3</h3>
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/9bZkp7q19f0?autoplay=0&mute=1" 
+                        title="Ad Video 3" 
+                        allow="autoplay; encrypted-media" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="ad-description">Watch this video to earn rewards</p>
+                <button class="watch-btn" onclick="markAsWatched(3)">✓ Mark as Watched</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span class="nav-label">Home</span>
+            </a>
+            <a href="buy.html" class="nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span class="nav-label">Buy</span>
+            </a>
+            <a href="invest.html" class="nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span class="nav-label">Invest</span>
+            </a>
+            <a href="referral.html" class="nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span class="nav-label">Referral</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span class="nav-label">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="depositSystem.js"></script>
+    <script>
+        // Track watched ads
+        let watchedAds = new Set();
+        const maxAds = 10;
+        const rewardPerAd = 5;
+
+        // Load watched ads from localStorage
+        function loadWatchedAds() {
+            const today = new Date().toDateString();
+            const stored = localStorage.getItem('watchedAds');
+            
+            if (stored) {
+                const data = JSON.parse(stored);
+                if (data.date === today) {
+                    watchedAds = new Set(data.ads);
+                } else {
+                    // New day, reset
+                    watchedAds = new Set();
+                    localStorage.setItem('watchedAds', JSON.stringify({ date: today, ads: [] }));
+                }
+            } else {
+                localStorage.setItem('watchedAds', JSON.stringify({ date: today, ads: [] }));
+            }
+            
+            updateStats();
+            updateButtons();
+        }
+
+        // Save watched ads
+        function saveWatchedAds() {
+            const today = new Date().toDateString();
+            localStorage.setItem('watchedAds', JSON.stringify({ 
+                date: today, 
+                ads: Array.from(watchedAds) 
+            }));
+        }
+
+        // Mark ad as watched
+        function markAsWatched(adId) {
+            if (watchedAds.has(adId)) {
+                showNotification('You already watched this ad!', 'info');
+                return;
+            }
+
+            if (watchedAds.size >= maxAds) {
+                showNotification('Daily limit reached! Come back tomorrow.', 'info');
+                return;
+            }
+
+            // Add to watched
+            watchedAds.add(adId);
+            saveWatchedAds();
+
+            // Add income
+            if (typeof addIncome === 'function') {
+                addIncome(rewardPerAd, 'Ad Watch');
+            }
+
+            // Update balance
+            const newBalance = updateUserBalance(rewardPerAd);
+
+            // Update UI
+            updateStats();
+            updateButtons();
+
+            // Show notification
+            showNotification(`Ad watched! +৳${rewardPerAd} earned`, 'success');
+
+            // Trigger balance update event
+            window.dispatchEvent(new CustomEvent('depositApproved', { 
+                detail: { amount: rewardPerAd, newBalance: newBalance } 
+            }));
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('adsWatched').textContent = watchedAds.size;
+            document.getElementById('remainingAds').textContent = maxAds - watchedAds.size;
+        }
+
+        // Update buttons
+        function updateButtons() {
+            const buttons = document.querySelectorAll('.watch-btn');
+            buttons.forEach((btn, index) => {
+                const adId = index + 1;
+                if (watchedAds.has(adId)) {
+                    btn.textContent = '✓ Watched';
+                    btn.disabled = true;
+                    btn.style.background = 'rgba(158, 158, 158, 0.5)';
+                }
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'success' ? 'linear-gradient(135deg, #4CAF50, #45a049)' : 
+                             type === 'error' ? 'linear-gradient(135deg, #f44336, #d32f2f)' : 
+                             'linear-gradient(135deg, #2196F3, #1976D2)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 12px;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+                max-width: 90%;
+                text-align: center;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadWatchedAds();
+        });
+    </script>
+</body>
+</html>

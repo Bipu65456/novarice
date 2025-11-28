@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Packages - Admin</title>
+    <link rel="stylesheet" href="admin-packages.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='admin.html'">←</button>
+            <h1>Manage Ad Packages</h1>
+            <button class="reset-btn" onclick="resetToDefaults()">Reset</button>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card">
+            <div class="info-icon">ℹ️</div>
+            <div class="info-text">
+                <p>Edit package prices below. Changes will be reflected immediately for all users.</p>
+            </div>
+        </div>
+
+        <!-- Packages List -->
+        <div class="packages-list" id="packagesList"></div>
+
+        <!-- Add Package Button -->
+        <button class="add-package-btn" onclick="showAddPackageModal()">
+            <span>+ Add New Package</span>
+        </button>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Package Price</h2>
+                <button class="close-btn" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Package</label>
+                    <input type="text" id="editAds" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Duration (Days)</label>
+                    <input type="number" id="editDuration" value="30">
+                </div>
+                <div class="form-group">
+                    <label>Price (BDT)</label>
+                    <input type="number" id="editPrice" placeholder="Enter price">
+                </div>
+                <div class="form-group">
+                    <label>Daily Income (BDT)</label>
+                    <input type="number" id="editDailyIncome" placeholder="Enter daily income">
+                </div>
+                <button class="save-btn" onclick="savePackagePrice()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Package Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Package</h2>
+                <button class="close-btn" onclick="closeAddModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Number of Ads</label>
+                    <input type="number" id="newAds" placeholder="e.g., 25">
+                </div>
+                <div class="form-group">
+                    <label>Duration (Days)</label>
+                    <input type="number" id="newDuration" value="30">
+                </div>
+                <div class="form-group">
+                    <label>Price (BDT)</label>
+                    <input type="number" id="newPrice" placeholder="Enter price">
+                </div>
+                <div class="form-group">
+                    <label>Daily Income (BDT)</label>
+                    <input type="number" id="newDailyIncome" placeholder="Enter daily income">
+                </div>
+                <button class="save-btn" onclick="addNewPackage()">Add Package</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-packages.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonus - NOVARICE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="bonus.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="authSystem.js"></script>
+    <script src="authCheck.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h1 class="app-title">NOVARICE</h1>
+                <div class="notification-dot"></div>
+            </div>
+            <div class="header-divider"></div>
+        </header>
+
+        <!-- Page Title -->
+        <div class="page-header">
+            <h2 class="page-title">🎁 Bonus Rewards</h2>
+            <p class="page-subtitle">Claim your daily rewards and bonuses</p>
+        </div>
+
+        <!-- Total Bonus Card -->
+        <div class="total-bonus-card">
+            <div class="card-shine"></div>
+            <div class="bonus-content">
+                <p class="bonus-label">Total Available Bonus</p>
+                <h1 class="bonus-amount" id="totalBonusAmount">৳0</h1>
+                <button class="claim-all-btn" onclick="claimAllBonuses()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Claim All Bonuses</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bonus Cards Grid -->
+        <div class="bonus-grid">
+            <!-- Daily Login Bonus -->
+            <div class="bonus-card" id="dailyLoginCard">
+                <div class="card-shine"></div>
+                <div class="bonus-icon daily-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
+                <h3 class="bonus-title">Daily Login</h3>
+                <p class="bonus-description">Login every day to earn rewards</p>
+                <div class="bonus-reward">
+                    <span class="reward-amount">৳50</span>
+                    <span class="reward-label">per day</span>
+                </div>
+                <div class="bonus-status" id="dailyStatus">
+                    <span class="status-badge available">Available</span>
+                </div>
+                <button class="claim-btn" onclick="claimBonus('daily')">
+                    <span>Claim Now</span>
+                </button>
+            </div>
+
+            <!-- Watch Ads Bonus -->
+            <div class="bonus-card" id="watchAdsCard">
+                <div class="card-shine"></div>
+                <div class="bonus-icon ads-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                </div>
+                <h3 class="bonus-title">Watch Ads</h3>
+                <p class="bonus-description">Watch ads to earn bonus money</p>
+                <div class="bonus-reward">
+                    <span class="reward-amount">৳10</span>
+                    <span class="reward-label">per ad</span>
+                </div>
+                <div class="bonus-status" id="adsStatus">
+                    <span class="status-badge available">3 ads available</span>
+                </div>
+                <button class="claim-btn" onclick="claimBonus('ads')">
+                    <span>Watch Ad</span>
+                </button>
+            </div>
+
+            <!-- Referral Bonus -->
+            <div class="bonus-card" id="referralCard">
+                <div class="card-shine"></div>
+                <div class="bonus-icon referral-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3 class="bonus-title">Referral Bonus</h3>
+                <p class="bonus-description">Invite friends and earn rewards</p>
+                <div class="bonus-reward">
+                    <span class="reward-amount">৳100</span>
+                    <span class="reward-label">per referral</span>
+                </div>
+                <div class="bonus-status" id="referralStatus">
+                    <span class="status-badge info">0 pending</span>
+                </div>
+                <button class="claim-btn" onclick="window.location.href='referral.html'">
+                    <span>View Referrals</span>
+                </button>
+            </div>
+
+            <!-- Level Bonus -->
+            <div class="bonus-card" id="levelCard">
+                <div class="card-shine"></div>
+                <div class="bonus-icon level-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <h3 class="bonus-title">Level Bonus</h3>
+                <p class="bonus-description">Rewards based on your level</p>
+                <div class="bonus-reward">
+                    <span class="reward-amount">৳200</span>
+                    <span class="reward-label">Level 2</span>
+                </div>
+                <div class="bonus-status" id="levelStatus">
+                    <span class="status-badge claimed">Claimed</span>
+                </div>
+                <button class="claim-btn disabled" disabled>
+                    <span>Next at Level 3</span>
+                </button>
+            </div>
+
+            <!-- Milestone Bonus -->
+            <div class="bonus-card" id="milestoneCard">
+                <div class="card-shine"></div>
+                <div class="bonus-icon milestone-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h3 class="bonus-title">Milestone Bonus</h3>
+                <p class="bonus-description">Complete achievements to earn</p>
+                <div class="bonus-reward">
+                    <span class="reward-amount">৳500</span>
+                    <span class="reward-label">7-day streak</span>
+                </div>
+                <div class="bonus-status" id="milestoneStatus">
+                    <span class="status-badge progress">Day 3/7</span>
+                </div>
+                <button class="claim-btn disabled" disabled>
+                    <span>Keep Going!</span>
+                </button>
+            </div>
+
+            <!-- Special Event Bonus -->
+            <div class="bonus-card" id="eventCard">
+                <div class="card-shine"></div>
+                <div class="bonus-icon event-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <h3 class="bonus-title">Special Event</h3>
+                <p class="bonus-description">Limited time event bonus</p>
+                <div class="bonus-reward">
+                    <span class="reward-amount">৳300</span>
+                    <span class="reward-label">Festival offer</span>
+                </div>
+                <div class="bonus-status" id="eventStatus">
+                    <span class="status-badge available">Available</span>
+                </div>
+                <button class="claim-btn" onclick="claimBonus('event')">
+                    <span>Claim Now</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="window.location.href='index.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='buy.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span>Buy</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='invest.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>Invest</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='referral.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Referral</span>
+            </button>
+            <button class="nav-item" onclick="window.location.href='profile.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="depositSystem.js"></script>
+    <script src="bonus.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options - Admin Panel</title>
+    <link rel="stylesheet" href="admin-payment.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="admin-header">
+            <button class="back-btn" onclick="window.location.href='admin.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <h1>Payment Options</h1>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-content">
+            
+            <!-- Bkash -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-logo" id="bkashLogoPreview">
+                        <span class="logo-text">Bkash</span>
+                    </div>
+                    <button class="edit-btn" onclick="openEditModal('bkash')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Edit
+                    </button>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Phone Number:</span>
+                        <span class="detail-value" id="bkashPhone">+880 1XXX-XXXXXX</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Min Deposit:</span>
+                        <span class="detail-value" id="bkashMinDeposit">৳100</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Min Withdraw:</span>
+                        <span class="detail-value" id="bkashMinWithdraw">৳500</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nagad -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-logo" id="nagadLogoPreview">
+                        <span class="logo-text">Nagad</span>
+                    </div>
+                    <button class="edit-btn" onclick="openEditModal('nagad')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Edit
+                    </button>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Phone Number:</span>
+                        <span class="detail-value" id="nagadPhone">+880 1XXX-XXXXXX</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Min Deposit:</span>
+                        <span class="detail-value" id="nagadMinDeposit">৳100</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Min Withdraw:</span>
+                        <span class="detail-value" id="nagadMinWithdraw">৳500</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rocket -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-logo" id="rocketLogoPreview">
+                        <span class="logo-text">Rocket</span>
+                    </div>
+                    <button class="edit-btn" onclick="openEditModal('rocket')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Edit
+                    </button>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Phone Number:</span>
+                        <span class="detail-value" id="rocketPhone">+880 1XXX-XXXXXX</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Min Deposit:</span>
+                        <span class="detail-value" id="rocketMinDeposit">৳100</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Min Withdraw:</span>
+                        <span class="detail-value" id="rocketMinWithdraw">৳500</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Edit Payment Method</h2>
+                <button class="close-btn" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" onsubmit="savePaymentMethod(event)">
+                    <input type="hidden" id="currentMethod">
+                    
+                    <!-- Logo Upload -->
+                    <div class="form-group">
+                        <label>Logo</label>
+                        <div class="logo-upload">
+                            <div class="logo-preview" id="modalLogoPreview">
+                                <span class="logo-text" id="modalLogoText">Logo</span>
+                            </div>
+                            <input type="file" id="logoInput" accept="image/*" onchange="previewLogo(event)">
+                            <label for="logoInput" class="upload-btn">Upload Logo</label>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input type="tel" id="phoneNumber" placeholder="+880 1XXX-XXXXXX" required>
+                    </div>
+
+                    <!-- Min Deposit -->
+                    <div class="form-group">
+                        <label for="minDeposit">Minimum Deposit Amount (৳) *</label>
+                        <input type="number" id="minDeposit" placeholder="100" min="1" required>
+                    </div>
+
+                    <!-- Min Withdraw -->
+                    <div class="form-group">
+                        <label for="minWithdraw">Minimum Withdraw Amount (৳) *</label>
+                        <input type="number" id="minWithdraw" placeholder="500" min="1" required>
+                    </div>
+
+                    <!-- Save Button -->
+                    <button type="submit" class="save-btn">
+                        💾 Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-payment.js"></script>
+</body>
+</html>
